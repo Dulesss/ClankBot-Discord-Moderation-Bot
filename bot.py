@@ -29,7 +29,7 @@ intents.members = True
 COGS = [
     "cogs.stats",
     # "cogs.moderation",
-    # "cogs.minigames",
+    "cogs.minigames",
     # "cogs.tickets",
 ]
 
