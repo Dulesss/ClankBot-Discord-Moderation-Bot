@@ -28,7 +28,7 @@ intents.members = True
 # that file has a setup() function, otherwise loading it will fail.
 COGS = [
     "cogs.stats",
-    # "cogs.moderation",
+    "cogs.moderation",
     "cogs.minigames",
     # "cogs.tickets",
 ]
