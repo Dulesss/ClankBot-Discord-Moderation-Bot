@@ -94,9 +94,10 @@ class TicketControlsView(discord.ui.View):
         if ticket is None:
             await interaction.response.send_message("This ticket is already closed.", ephemeral=True)
             return
-        if not self.cog.can_close(interaction.user, ticket):
+        # Only moderators can close tickets, not the member who opened it.
+        if not self.cog.is_mod(interaction.user):
             await interaction.response.send_message(
-                "Only the person who opened this ticket or a moderator can close it.", ephemeral=True
+                "Only moderators can close tickets. A moderator will close this one when it's sorted.", ephemeral=True
             )
             return
         # Ask first, so nobody closes a ticket by accident.
@@ -213,9 +214,6 @@ class Tickets(commands.Cog):
         has_role = any(role.id == self.mod_role_id for role in member.roles)
         return has_role or member.guild_permissions.moderate_members
 
-    def can_close(self, member: discord.Member, ticket: dict) -> bool:
-        return member.id == ticket["opener_id"] or self.is_mod(member)
-
     # -----------------------------------------------------------------------
     # Opening
     # -----------------------------------------------------------------------
@@ -280,7 +278,7 @@ class Tickets(commands.Cog):
             timestamp=discord.utils.utcnow(),
         )
         embed.add_field(name="Reason", value=reason, inline=False)
-        embed.set_footer(text="Press Close when you're done.")
+        embed.set_footer(text="A moderator will close this ticket once it's sorted.")
         await channel.send(
             content=f"{member.mention} {mod_role.mention if mod_role else ''}".strip(),
             embed=embed,
