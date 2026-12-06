@@ -17,3 +17,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Database (warning history: stays on this computer)
+data/
