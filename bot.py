@@ -20,9 +20,12 @@ guild_id = os.getenv("GUILD_ID")
 handler = logging.FileHandler(filename="discord.log", encoding="utf-8", mode="w")
 
 # Intents: which events Discord sends the bot.
-# members is needed for /stats (member count, joins and leaves).
+# members is needed for stats (member count, joins and leaves).
+# message_content is needed for ticket transcripts (reading the messages).
+# Both must also be turned on in the Developer Portal under Bot.
 intents = discord.Intents.default()
 intents.members = True
+intents.message_content = True
 
 # The cogs (feature files) to load. Remove the # from a line once
 # that file has a setup() function, otherwise loading it will fail.
@@ -30,7 +33,7 @@ COGS = [
     "cogs.stats",
     "cogs.moderation",
     "cogs.minigames",
-    # "cogs.tickets",
+    "cogs.tickets",
 ]
 
 
