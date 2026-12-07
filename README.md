@@ -87,7 +87,6 @@ This gives the bot exactly the permissions it needs (no Administrator): View Cha
 4. In Discord, run `/ticketpanel` to post the ticket button.
 
 ### Good to know
-- **Data** (warnings, message counts, streaks, tickets) is saved in `data/clankbot.db`, which is created automatically. Back it up if you want to keep it.
 - **Slash commands not showing up?** Put your server's ID in `GUILD_ID` and restart. They then appear instantly in that server, but only there. Without it, commands work in every server but can take a while to appear the first time.
 - **Changing where commands can be used:** server admins can limit any command to certain channels or roles in **Server Settings → Integrations → your bot**.
 - **`PrivilegedIntentsRequired` error:** turn on both intents from step 2 and restart.
